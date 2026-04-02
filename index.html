@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول صلاة حور 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a0a2e;--bg2:#2d1050;--pink:#f472b6;--rose:#fb7185;
+  --deep-rose:#e11d48;--lav:#c084fc;--gold:#fbbf24;--green:#34d399;
+  --border:rgba(244,114,182,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.2)}56%{transform:scale(1)}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-140px) rotate(25deg);opacity:0}}
+@keyframes shimmer{0%{background-position:-300% center}100%{background-position:300% center}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popHeart{0%{transform:scale(0) rotate(-15deg);opacity:0}55%{transform:scale(1.5) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,114,182,.5)}50%{box-shadow:0 0 0 12px rgba(244,114,182,0)}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(-200px) rotate(720deg) scale(0);opacity:0}}
+@keyframes slideDown{from{transform:translateX(-50%) translateY(-40px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+@keyframes glow{0%,100%{text-shadow:0 0 10px rgba(52,211,153,.4)}50%{text-shadow:0 0 25px rgba(52,211,153,.9)}}
+
+body{font-family:'Tajawal',sans-serif;background:var(--bg);min-height:100vh;padding:22px 13px 60px;overflow-x:hidden;position:relative;}
+.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-h{position:absolute;opacity:.06;animation:floatUp var(--d,8s) linear infinite;animation-delay:var(--dl,0s);}
+.page{position:relative;z-index:1;max-width:990px;margin:0 auto;animation:fadeIn .6s ease;}
+
+/* ── HEADER ── */
+.header{text-align:center;margin-bottom:22px;}
+.main-heart{font-size:58px;display:block;margin-bottom:8px;animation:heartbeat 2.5s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(244,114,182,.7));}
+.child-name{font-family:'Amiri',serif;font-size:clamp(22px,5vw,42px);font-weight:700;
+  background:linear-gradient(90deg,var(--pink),var(--lav),var(--rose),var(--pink));
+  background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:shimmer 4s linear infinite;display:block;margin-bottom:4px;}
+.sub-title{font-size:clamp(13px,2.6vw,18px);color:rgba(253,244,255,.65);font-weight:500;}
+.deco{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:11px;}
+.deco-line{height:2px;width:65px;background:linear-gradient(90deg,transparent,var(--pink),transparent);}
+
+/* ── SETTINGS BAR ── */
+.settings-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:16px;padding:12px 18px;margin-bottom:18px;
+}
+.settings-bar label{font-size:13px;color:rgba(255,255,255,.6);}
+.settings-bar input[type=month]{
+  background:rgba(255,255,255,.1);border:1px solid var(--border);
+  border-radius:10px;padding:6px 12px;color:white;font-family:'Tajawal',sans-serif;
+  font-size:14px;cursor:pointer;outline:none;
+}
+.settings-bar input[type=month]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;}
+.email-wrap{display:flex;align-items:center;gap:8px;}
+.email-wrap input[type=email]{
+  background:rgba(255,255,255,.1);border:1px solid var(--border);
+  border-radius:10px;padding:6px 12px;color:white;font-family:'Tajawal',sans-serif;
+  font-size:13px;width:200px;outline:none;
+}
+.email-wrap input[type=email]::placeholder{color:rgba(255,255,255,.35);}
+.save-email-btn{
+  background:linear-gradient(135deg,var(--pink),var(--deep-rose));
+  color:white;border:none;border-radius:10px;padding:7px 14px;
+  font-size:12px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .2s;
+}
+.save-email-btn:hover{transform:scale(1.05);}
+
+/* ── TIMES CARD ── */
+.times-card{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:20px;backdrop-filter:blur(12px);}
+.times-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:8px;}
+.times-title{font-size:16px;font-weight:800;color:var(--pink);}
+.current-time{font-size:clamp(22px,5vw,34px);font-weight:900;color:var(--gold);letter-spacing:2px;text-shadow:0 0 20px rgba(251,191,36,.4);}
+.date-label{font-size:12px;color:rgba(255,255,255,.48);margin-bottom:13px;}
+.prayers-row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;}
+.pt-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 4px;text-align:center;transition:all .3s;position:relative;overflow:hidden;}
+.pt-box.active{background:linear-gradient(135deg,rgba(244,114,182,.3),rgba(192,132,252,.2));border-color:var(--pink);box-shadow:0 0 20px rgba(244,114,182,.4);animation:pulse 2s infinite;}
+.pt-box.passed{opacity:.48;}
+.pt-badge{position:absolute;top:3px;right:3px;background:var(--pink);color:white;font-size:9px;font-weight:800;padding:2px 5px;border-radius:7px;}
+.pt-icon{font-size:clamp(17px,3.5vw,24px);display:block;margin-bottom:3px;}
+.pt-name{font-size:clamp(10px,2.2vw,13px);font-weight:700;color:rgba(255,255,255,.85);margin-bottom:3px;}
+.pt-time{font-size:clamp(11px,2.5vw,15px);font-weight:900;color:var(--gold);margin-bottom:4px;}
+.notif-btn{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:7px;color:rgba(255,255,255,.6);font-size:10px;font-family:'Tajawal',sans-serif;padding:3px 3px;cursor:pointer;transition:all .2s;}
+.notif-btn:hover{background:rgba(244,114,182,.2);border-color:var(--pink);color:white;}
+.notif-btn.on{background:rgba(251,191,36,.2);border-color:var(--gold);color:var(--gold);}
+
+/* next bar */
+.next-bar{margin-top:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.next-info .lbl{font-size:11px;color:rgba(255,255,255,.5);}
+.next-info .nm{font-size:15px;font-weight:800;color:var(--pink);}
+.countdown{font-size:clamp(17px,3.8vw,24px);font-weight:900;color:var(--gold);letter-spacing:1px;}
+.prog{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:7px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:2px;transition:width 1s linear;}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9999;
+  background:linear-gradient(135deg,#1a0a2e,#2d1050);border:2px solid var(--pink);
+  border-radius:20px;padding:16px 24px;text-align:center;min-width:270px;max-width:92vw;
+  box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 30px rgba(244,114,182,.3);display:none;}
+.toast.show{display:block;animation:slideDown .4s ease;}
+.t-icon{font-size:40px;display:block;margin-bottom:7px;animation:heartbeat 1s infinite;}
+.t-title{font-size:19px;font-weight:900;color:var(--pink);margin-bottom:3px;font-family:'Amiri',serif;}
+.t-time{font-size:28px;font-weight:900;color:var(--gold);margin:5px 0;}
+.t-sub{font-size:13px;color:rgba(255,255,255,.75);}
+.t-close{margin-top:11px;background:var(--pink);color:white;border:none;border-radius:12px;padding:8px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;}
+
+/* ── COMPLETE DAY TOAST ── */
+.toast-complete{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:10000;
+  background:linear-gradient(135deg,#0a2e1a,#105030);border:2px solid var(--green);
+  border-radius:20px;padding:20px 28px;text-align:center;min-width:290px;max-width:92vw;
+  box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 30px rgba(52,211,153,.3);display:none;}
+.toast-complete.show{display:block;animation:slideDown .4s ease;}
+.tc-icon{font-size:48px;display:block;margin-bottom:8px;}
+.tc-title{font-size:20px;font-weight:900;color:var(--green);margin-bottom:5px;font-family:'Amiri',serif;animation:glow 1.5s infinite;}
+.tc-sub{font-size:14px;color:rgba(255,255,255,.8);line-height:1.6;}
+.tc-email-status{font-size:12px;color:rgba(52,211,153,.8);margin-top:8px;}
+.tc-close{margin-top:12px;background:var(--green);color:#0a2e1a;border:none;border-radius:12px;padding:8px 22px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Tajawal',sans-serif;}
+
+/* ── LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:17px;}
+.leg{display:flex;align-items:center;gap:6px;background:rgba(244,114,182,.1);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font-size:12px;color:rgba(253,244,255,.85);}
+
+/* ── TABLE ── */
+.tbl-wrap{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55);backdrop-filter:blur(12px);}
+table{width:100%;border-collapse:collapse;}
+thead tr th{background:linear-gradient(135deg,rgba(244,114,182,.25),rgba(192,132,252,.15));padding:12px 4px;font-size:clamp(11px,2.1vw,15px);font-weight:800;color:var(--pink);border-bottom:2px solid rgba(244,114,182,.3);line-height:1.3;}
+thead tr th:first-child{color:var(--lav);}
+.p-ico{display:block;font-size:clamp(15px,2.8vw,21px);margin-bottom:2px;}
+tbody tr{transition:background .18s;}
+tbody tr:hover{background:rgba(255,255,255,.04);}
+tbody tr:nth-child(even){background:rgba(255,255,255,.022);}
+tbody tr.today-row{background:rgba(244,114,182,.09)!important;border-right:3px solid var(--pink);}
+tbody tr.complete-row{background:rgba(52,211,153,.07)!important;border-right:3px solid var(--green);}
+tbody td{padding:7px 3px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07);border-left:1px solid rgba(255,255,255,.07);}
+tbody td:last-child{border-left:none;}
+
+/* day cell */
+.day-cell{min-width:58px;font-weight:700;font-size:clamp(10px,2vw,13px);color:var(--lav);background:rgba(192,132,252,.09)!important;border-left:none!important;padding:6px 4px!important;}
+.day-num{font-size:clamp(13px,2.5vw,17px);font-weight:900;color:var(--lav);line-height:1.1;}
+.day-date{font-size:10px;color:rgba(255,255,255,.45);line-height:1.2;margin-top:1px;}
+.day-weekday{font-size:10px;color:rgba(255,255,255,.35);}
+tr.friday .day-num{color:var(--gold);}
+tr.friday td{background:rgba(251,191,36,.03);}
+tr.friday .day-cell{background:rgba(251,191,36,.1)!important;}
+tr.complete-row .day-num{color:var(--green)!important;animation:glow 2s infinite;}
+
+/* heart button */
+.hbtn{display:inline-flex;align-items:center;justify-content:center;width:clamp(27px,5vw,38px);height:clamp(27px,5vw,38px);border-radius:50%;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);cursor:pointer;transition:all .2s;font-size:clamp(13px,2.6vw,19px);}
+.hbtn:hover{border-color:var(--pink);background:rgba(244,114,182,.12);transform:scale(1.15);}
+.hbtn.checked{border-color:var(--rose);background:radial-gradient(circle,rgba(251,113,133,.25),rgba(244,114,182,.08));animation:popHeart .35s ease forwards;box-shadow:0 0 12px rgba(244,114,182,.45);}
+.edot{width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.25);}
+
+/* total */
+.total-cell{min-width:40px;}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;border-radius:11px;font-size:11px;font-weight:800;padding:0 6px;}
+.b0{background:rgba(255,255,255,.08);color:rgba(255,255,255,.3)}
+.b1,.b2{background:rgba(248,113,113,.22);color:#fca5a5}
+.b3{background:rgba(251,191,36,.22);color:#fde68a}
+.b4{background:rgba(52,211,153,.18);color:#6ee7b7}
+.b5{background:linear-gradient(135deg,rgba(244,114,182,.45),rgba(192,132,252,.35));color:#fff;box-shadow:0 0 10px rgba(244,114,182,.4)}
+
+/* ── SUMMARY ── */
+.summary{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:20px;}
+.s-card{flex:1;min-width:110px;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:18px;padding:15px 15px;text-align:center;backdrop-filter:blur(8px);}
+.s-num{font-size:32px;font-weight:900;line-height:1.1;background:linear-gradient(135deg,var(--pink),var(--lav));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.s-label{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px;}
+.motivation{margin-top:17px;padding:13px 17px;background:linear-gradient(135deg,rgba(244,114,182,.12),rgba(192,132,252,.09));border:1px solid rgba(244,114,182,.25);border-radius:18px;font-family:'Amiri',serif;font-size:clamp(13px,2.6vw,18px);color:#fce7f3;text-align:center;line-height:1.9;transition:all .4s;}
+.print-btn{display:block;margin:18px auto 0;padding:11px 34px;background:linear-gradient(135deg,var(--pink),var(--deep-rose));color:#fff;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:800;border:none;border-radius:50px;cursor:pointer;box-shadow:0 8px 24px rgba(244,114,182,.4);transition:all .25s;}
+.print-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(244,114,182,.55);}
+
+/* confetti */
+.confetti-piece{position:fixed;pointer-events:none;z-index:9997;font-size:clamp(16px,3vw,24px);animation:confetti 1.5s ease forwards;}
+.pop-heart{position:fixed;pointer-events:none;font-size:22px;z-index:9998;animation:floatUp .9s ease forwards;}
+
+@media(max-width:480px){.prayers-row{gap:3px;}.pt-box{padding:7px 2px;}.notif-btn{font-size:9px;padding:2px;}.email-wrap input[type=email]{width:140px;}}
+@media print{body{background:#fff;padding:0}.hearts-bg,.print-btn,.times-card,.toast,.toast-complete,.settings-bar{display:none}.tbl-wrap{box-shadow:none;border:1px solid #ddd}.child-name{-webkit-text-fill-color:#7c3aed}.s-num{-webkit-text-fill-color:#db2777}thead tr th{color:#7c3aed!important}.day-cell{color:#6d28d9!important}}
+
+/* ══ PASSWORD SCREEN ══ */
+@keyframes lockPulse{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.15) rotate(-8deg)}75%{transform:scale(1.15) rotate(8deg)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+#lockScreen{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Tajawal',sans-serif;
+}
+.lock-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:44px 36px;
+  text-align:center;
+  max-width:360px;width:90%;
+  backdrop-filter:blur(20px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 40px rgba(244,114,182,.15);
+}
+.lock-icon{font-size:56px;display:block;margin-bottom:14px;animation:lockPulse 3s ease-in-out infinite;}
+.lock-title{font-family:'Amiri',serif;font-size:26px;font-weight:700;
+  background:linear-gradient(90deg,var(--pink),var(--lav),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:6px;}
+.lock-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:28px;}
+.lock-input-wrap{position:relative;margin-bottom:16px;}
+.lock-input{
+  width:100%;padding:14px 48px 14px 18px;
+  background:rgba(255,255,255,.08);
+  border:2px solid var(--border);
+  border-radius:14px;
+  color:white;font-family:'Tajawal',sans-serif;font-size:18px;
+  letter-spacing:4px;text-align:center;outline:none;
+  transition:border-color .3s;
+}
+.lock-input:focus{border-color:var(--pink);}
+.lock-input.wrong{animation:wrongShake .4s ease;border-color:#ef4444!important;}
+.lock-input.correct{border-color:var(--green)!important;}
+.eye-btn{position:absolute;left:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:rgba(255,255,255,.5);}
+.lock-btn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--pink),var(--deep-rose));
+  color:white;border:none;border-radius:14px;
+  font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;
+  cursor:pointer;transition:all .25s;
+  box-shadow:0 8px 24px rgba(244,114,182,.35);
+}
+.lock-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(244,114,182,.5);}
+.lock-error{font-size:13px;color:#fca5a5;margin-top:10px;min-height:18px;transition:all .3s;}
+.lock-hint{font-size:11px;color:rgba(255,255,255,.25);margin-top:16px;}
+.lock-bg-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:28px;}
+
+</style>
+</head>
+<body>
+
+<!-- ══ PASSWORD SCREEN ══ -->
+<div id="lockScreen">
+  <div class="lock-card" style="position:relative;overflow:hidden">
+    <div class="lock-bg-hearts" id="lockBgHearts"></div>
+    <span class="lock-icon" id="lockIcon">🔐</span>
+    <div class="lock-title">جدول صلاة حور 💖</div>
+    <div class="lock-sub">أدخل كلمة السر للدخول</div>
+    <div class="lock-input-wrap">
+      <input class="lock-input" id="pwInput" type="password"
+        placeholder="••••••••"
+        onkeydown="if(event.key==='Enter') checkPw()"
+        oninput="document.getElementById('pwError').textContent=''">
+      <button class="eye-btn" onclick="toggleEye()" id="eyeBtn">👁️</button>
+    </div>
+    <button class="lock-btn" onclick="checkPw()">دخول 💖</button>
+    <div class="lock-error" id="pwError"></div>
+    <div class="lock-hint">تلميح: كلمة السر هي اسم طفلتك 💗</div>
+  </div>
+</div>
+
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Prayer notification toast -->
+<div class="toast" id="toast">
+  <span class="t-icon" id="tIcon">🕌</span>
+  <div class="t-title" id="tTitle">حان وقت الصلاة</div>
+  <div class="t-time" id="tTime"></div>
+  <div class="t-sub" id="tSub">حور.. حان وقت الصلاة 💖</div>
+  <button class="t-close" onclick="closeToast()">حسناً ✓</button>
+</div>
+
+<!-- Complete day toast -->
+<div class="toast-complete" id="toastComplete">
+  <span class="tc-icon">🏆</span>
+  <div class="tc-title" id="tcTitle">يوم كامل! الله يبارك في حور 🌟</div>
+  <div class="tc-sub" id="tcSub">أتمّت حور الصلوات الخمس كاملة اليوم 💖<br>تستحق هدية من ماما وبابا! 🎁</div>
+  <div class="tc-email-status" id="tcEmailStatus"></div>
+  <button class="tc-close" onclick="closeCompleteToast()">🎉 ماشاء الله!</button>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="main-heart">💖</span>
+    <span class="child-name">جدول صلاة حور 💖</span>
+    <p class="sub-title">طريقي إلى حب الله 🌸</p>
+    <div class="deco"><span class="deco-line"></span><span style="font-size:17px">💗</span><span class="deco-line"></span></div>
+  </div>
+
+  <!-- Settings Bar -->
+  <div class="settings-bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <label>📅 اختر الشهر:</label>
+      <input type="month" id="monthPicker">
+    </div>
+    <div class="email-wrap">
+      <span style="font-size:13px;color:rgba(255,255,255,.6)">📧 إيميل الأهل:</span>
+      <input type="email" id="parentEmail" placeholder="parent@gmail.com">
+      <button class="save-email-btn" onclick="saveEmail()">حفظ</button>
+    </div>
+  </div>
+
+  <!-- Times Card -->
+  <div class="times-card">
+    <div class="times-top">
+      <span class="times-title">🕌 مواقيت اليوم — المنصورة</span>
+      <div class="current-time" id="currentTime">--:--:--</div>
+    </div>
+    <div class="date-label" id="dateLabel">⏳ جاري تحميل المواقيت...</div>
+    <div class="prayers-row" id="prayersRow">
+      <div style="grid-column:1/-1;text-align:center;padding:16px;color:rgba(255,255,255,.4);font-size:13px">⏳ جاري الاتصال بخادم المواقيت...</div>
+    </div>
+    <div class="next-bar" id="nextBar" style="display:none">
+      <div class="next-info">
+        <div class="lbl">الصلاة القادمة</div>
+        <div class="nm" id="nextName">—</div>
+      </div>
+      <div class="countdown" id="countdown">--:--:--</div>
+      <div class="prog"><div class="prog-fill" id="progFill" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="leg">❤️ صليت</div>
+    <div class="leg">💖 يوم كامل</div>
+    <div class="leg" style="background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3)">⭐ الجمعة</div>
+    <div class="leg" style="background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3)">✅ اكتمل</div>
+    <div class="leg">🔔 تنبيه</div>
+  </div>
+
+  <!-- Table -->
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="p-ico">📅</span>التاريخ</th>
+        <th><span class="p-ico">🌅</span>الفجر</th>
+        <th><span class="p-ico">☀️</span>الظهر</th>
+        <th><span class="p-ico">🌤️</span>العصر</th>
+        <th><span class="p-ico">🌆</span>المغرب</th>
+        <th><span class="p-ico">🌙</span>العشاء</th>
+        <th><span class="p-ico">💖</span>مجموعي</th>
+      </tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <div class="s-card"><div class="s-num" id="totPrayed">0</div><div class="s-label">صلواتي 🙏</div></div>
+    <div class="s-card"><div class="s-num" id="perfDays">0</div><div class="s-label">أيام كاملة 💖</div></div>
+    <div class="s-card"><div class="s-num" id="totHearts">0</div><div class="s-label">قلوبي ❤️</div></div>
+  </div>
+
+  <div class="motivation" id="motMsg">اضغطي بعد كل صلاة لتضيء قلبك 💗</div>
+  <button class="print-btn" onclick="window.print()">🖨️ طباعة الجدول</button>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════════
+const CHILD = 'حور';
+const LAT = 31.0409, LNG = 31.3785, METHOD = 3;
+const PNAMES = ['الفجر','الظهر','العصر','المغرب','العشاء'];
+const PKEYS  = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+const PICONS = ['🌅','☀️','🌤️','🌆','🌙'];
+const WEEKDAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+let state = {}, notifs = {}, timings = null;
+let nextPrayerIdx = -1, nextSec = 0, totalDiff = 0;
+let notifTimers = [];
+let currentMonth, currentYear; // selected month/year for table
+let completedDaysNotified = {}; // track which days we already sent email for
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+function initMonth(){
+  const now = new Date();
+  currentMonth = now.getMonth(); // 0-indexed
+  currentYear  = now.getFullYear();
+  const picker = document.getElementById('monthPicker');
+  picker.value = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}`;
+  picker.addEventListener('change', e => {
+    const [y,m] = e.target.value.split('-').map(Number);
+    currentYear = y; currentMonth = m-1;
+    buildTable(); renderAll();
+  });
+}
+
+// ════════════════════════════════════════════
+// BACKGROUND
+// ════════════════════════════════════════════
+function makeBg(){
+  const c = document.getElementById('heartsBg');
+  ['💗','💖','💕','🌸','✨','💓'].forEach(h=>{
+    for(let i=0;i<6;i++){
+      const el=document.createElement('div'); el.className='bg-h';
+      el.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*110}%;--d:${(Math.random()*10+6).toFixed(1)}s;--dl:${(Math.random()*12).toFixed(1)}s;font-size:${Math.random()*18+10}px`;
+      el.textContent=h; c.appendChild(el);
+    }
+  });
+}
+
+// ════════════════════════════════════════════
+// STORAGE
+// ════════════════════════════════════════════
+function load(){
+  try{
+    const s=localStorage.getItem('pHour2'); if(s) state=JSON.parse(s);
+    const n=localStorage.getItem('pNotifs2'); if(n) notifs=JSON.parse(n);
+    const cd=localStorage.getItem('pCompleted'); if(cd) completedDaysNotified=JSON.parse(cd);
+    const em=localStorage.getItem('parentEmail'); if(em) document.getElementById('parentEmail').value=em;
+  }catch(e){}
+}
+function save(){ try{localStorage.setItem('pHour2',JSON.stringify(state));}catch(e){} }
+function saveN(){ try{localStorage.setItem('pNotifs2',JSON.stringify(notifs));}catch(e){} }
+function saveCompleted(){ try{localStorage.setItem('pCompleted',JSON.stringify(completedDaysNotified));}catch(e){} }
+function saveEmail(){
+  const em=document.getElementById('parentEmail').value.trim();
+  if(!em){ alert('من فضلك أدخل إيميل صحيح'); return; }
+  localStorage.setItem('parentEmail',em);
+  const btn=document.querySelector('.save-email-btn');
+  btn.textContent='✓ تم'; btn.style.background='var(--green)';
+  setTimeout(()=>{ btn.textContent='حفظ'; btn.style.background=''; },2000);
+}
+function getEmail(){ return localStorage.getItem('parentEmail')||''; }
+
+function k(y,m,d,p){ return `${y}_${m}_${d}_${p}`; }
+function dayKey(y,m,d){ return `${y}_${m}_${d}`; }
+
+// ════════════════════════════════════════════
+// TIME FORMAT
+// ════════════════════════════════════════════
+function fmt(t){
+  if(!t) return '--:--';
+  const[h,m]=t.split(':').map(Number);
+  return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'م':'ص'}`;
+}
+
+// ════════════════════════════════════════════
+// FETCH PRAYER TIMES (TODAY — ONLINE ONLY)
+// ════════════════════════════════════════════
+async function fetchTimes(){
+  const now=new Date();
+  const dd=String(now.getDate()).padStart(2,'0');
+  const mm=String(now.getMonth()+1).padStart(2,'0');
+  const yyyy=now.getFullYear();
+  try{
+    const ctrl=new AbortController();
+    setTimeout(()=>ctrl.abort(),8000);
+    const r=await fetch(
+      `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${LAT}&longitude=${LNG}&method=${METHOD}`,
+      {signal:ctrl.signal}
+    );
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.code===200){
+      timings=d.data.timings;
+      renderCard(d.data);
+      scheduleAll();
+    } else throw new Error('API code '+d.code);
+  }catch(e){
+    document.getElementById('dateLabel').textContent='⚠️ تعذّر تحميل المواقيت — تحقق من الاتصال بالإنترنت';
+    document.getElementById('prayersRow').innerHTML=
+      '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#fca5a5;font-size:13px">'+
+      '⚠️ تعذّر الاتصال بخادم المواقيت.<br>تأكد من الاتصال بالإنترنت ثم أعد تحميل الصفحة.</div>';
+  }
+}
+
+function renderCard(data){
+  const t=data.timings;
+  const hi=data.date.hijri;
+  document.getElementById('dateLabel').textContent=
+    `${data.date.readable}  •  ${hi.day} ${hi.month.ar} ${hi.year}هـ`;
+
+  const now=new Date();
+  const nowM=now.getHours()*60+now.getMinutes();
+  const pMins=PKEYS.map(pk=>{ const[h,m]=t[pk].split(':').map(Number); return h*60+m; });
+
+  let active=-1;
+  pMins.forEach((m,i)=>{
+    const end=i<pMins.length-1?pMins[i+1]:24*60;
+    if(nowM>=m&&nowM<end) active=i;
+  });
+
+  nextPrayerIdx=-1;
+  if(active>=0&&active<pMins.length-1) nextPrayerIdx=active+1;
+  else if(active===-1&&nowM<pMins[0]) nextPrayerIdx=0;
+
+  const row=document.getElementById('prayersRow');
+  row.innerHTML='';
+  PKEYS.forEach((pk,i)=>{
+    const box=document.createElement('div');
+    box.className='pt-box'+(i===active?' active':nowM>pMins[i]&&i!==active?' passed':'');
+    box.innerHTML=`
+      ${i===active?'<span class="pt-badge">الآن</span>':''}
+      <span class="pt-icon">${PICONS[i]}</span>
+      <div class="pt-name">${PNAMES[i]}</div>
+      <div class="pt-time">${fmt(t[pk])}</div>
+      <button class="notif-btn${notifs[i]?' on':''}" onclick="toggleNotif(${i},this)">
+        ${notifs[i]?'🔔 مفعّل':'🔕 تنبيه'}
+      </button>`;
+    row.appendChild(box);
+  });
+
+  if(nextPrayerIdx>=0){
+    document.getElementById('nextBar').style.display='flex';
+    document.getElementById('nextName').textContent=PICONS[nextPrayerIdx]+' '+PNAMES[nextPrayerIdx];
+    const nxtSc=pMins[nextPrayerIdx]*60;
+    const prevSc=nextPrayerIdx>0?pMins[nextPrayerIdx-1]*60:0;
+    nextSec=nxtSc; totalDiff=nxtSc-prevSc;
+  }
+}
+
+// ════════════════════════════════════════════
+// CLOCK
+// ════════════════════════════════════════════
+function tick(){
+  const now=new Date();
+  document.getElementById('currentTime').textContent=
+    `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  if(nextSec>0){
+    const ns=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+    let d=nextSec-ns; if(d<0) d+=86400;
+    document.getElementById('countdown').textContent=
+      `${String(Math.floor(d/3600)).padStart(2,'0')}:${String(Math.floor(d%3600/60)).padStart(2,'0')}:${String(d%60).padStart(2,'0')}`;
+    if(totalDiff>0) document.getElementById('progFill').style.width=(d/totalDiff*100).toFixed(1)+'%';
+  }
+}
+
+// ════════════════════════════════════════════
+// NOTIFICATIONS (BROWSER)
+// ════════════════════════════════════════════
+async function toggleNotif(i,btn){
+  if(!('Notification' in window)){alert('المتصفح لا يدعم التنبيهات');return;}
+  let p=Notification.permission;
+  if(p==='default') p=await Notification.requestPermission();
+  if(p!=='granted'){alert('يرجى السماح بالتنبيهات من إعدادات المتصفح');return;}
+  notifs[i]=!notifs[i]; saveN();
+  btn.textContent=notifs[i]?'🔔 مفعّل':'🔕 تنبيه';
+  btn.classList.toggle('on',notifs[i]);
+  scheduleAll();
+}
+function scheduleAll(){
+  notifTimers.forEach(clearTimeout); notifTimers=[];
+  if(!timings) return;
+  const now=new Date();
+  PKEYS.forEach((pk,i)=>{
+    if(!notifs[i]) return;
+    const[h,m]=timings[pk].split(':').map(Number);
+    const d=new Date(); d.setHours(h,m,0,0);
+    const diff=d-now;
+    if(diff>0) notifTimers.push(setTimeout(()=>firePrayerNotif(i),diff));
+  });
+}
+function firePrayerNotif(i){
+  const t=fmt(timings[PKEYS[i]]);
+  showToast(PICONS[i],`حان وقت ${PNAMES[i]}`,t,`${CHILD}.. حان وقت ${PNAMES[i]} 💖`);
+  if(Notification.permission==='granted')
+    new Notification(`🕌 حان وقت ${PNAMES[i]}`,{body:`${CHILD}.. ${PNAMES[i]} — ${t} 💖`});
+}
+
+let toastTO;
+function showToast(icon,title,time,sub){
+  document.getElementById('tIcon').textContent=icon;
+  document.getElementById('tTitle').textContent=title;
+  document.getElementById('tTime').textContent=time;
+  document.getElementById('tSub').textContent=sub;
+  const el=document.getElementById('toast');
+  el.style.display='block'; el.className='toast show';
+  clearTimeout(toastTO); toastTO=setTimeout(closeToast,8000);
+}
+function closeToast(){ document.getElementById('toast').style.display='none'; }
+
+// ════════════════════════════════════════════
+// COMPLETE DAY — EMAIL via EmailJS
+// ════════════════════════════════════════════
+async function sendCompleteDayEmail(dayLabel){
+  const email = getEmail();
+  if(!email) return 'no_email';
+
+  // Using EmailJS free tier — user needs their own keys
+  // We'll use a mailto fallback that opens the mail client
+  const subject = encodeURIComponent(`🏆 حور أتمّت الصلوات الخمس — ${dayLabel}`);
+  const body = encodeURIComponent(
+    `السلام عليكم ورحمة الله وبركاته 💖\n\n` +
+    `نبشّركم بأن حور أتمّت صلواتها الخمس كاملة اليوم ${dayLabel} 🌟\n\n` +
+    `الفجر ✅  |  الظهر ✅  |  العصر ✅  |  المغرب ✅  |  العشاء ✅\n\n` +
+    `تستحق حور هديتها الخاصة اليوم! 🎁\n\n` +
+    `جزاكم الله خيراً على تشجيعها 🤲`
+  );
+  return `mailto:${email}?subject=${subject}&body=${body}`;
+}
+
+// ════════════════════════════════════════════
+// COMPLETE DAY TOAST + CONFETTI
+// ════════════════════════════════════════════
+function launchConfetti(){
+  const emojis=['🎉','⭐','💖','🌟','🏆','✨','💕','🎊'];
+  for(let i=0;i<20;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-piece';
+      el.style.cssText=`left:${Math.random()*100}vw;top:80vh;animation-duration:${(Math.random()*1.2+0.8).toFixed(1)}s;animation-delay:${(Math.random()*0.5).toFixed(1)}s`;
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),2500);
+    },i*80);
+  }
+}
+
+async function showCompleteDayToast(dayLabel, dateStr){
+  launchConfetti();
+  const mailLink = await sendCompleteDayEmail(dayLabel);
+
+  const email = getEmail();
+  let emailStatus = '';
+  if(mailLink==='no_email'){
+    emailStatus = '⚠️ لم يتم حفظ إيميل الأهل بعد';
+  } else {
+    emailStatus = `📧 <a href="${mailLink}" style="color:var(--green);text-decoration:underline" target="_blank">اضغط هنا لإرسال الإيميل للأهل</a>`;
+  }
+
+  document.getElementById('tcTitle').textContent = `يوم كامل! الله يبارك في ${CHILD} 🌟`;
+  document.getElementById('tcSub').innerHTML =
+    `أتمّت <strong style="color:var(--green)">${CHILD}</strong> الصلوات الخمس كاملة<br>بتاريخ ${dateStr} 💖<br>تستحق هديتها الخاصة! 🎁`;
+  document.getElementById('tcEmailStatus').innerHTML = emailStatus;
+
+  const el=document.getElementById('toastComplete');
+  el.style.display='block'; el.className='toast-complete show';
+
+  // Browser notification
+  if(Notification.permission==='granted'){
+    new Notification(`🏆 يوم كامل! ${CHILD} 🌟`,{
+      body:`أتمّت ${CHILD} الصلوات الخمس كاملة بتاريخ ${dateStr} 🎉`
+    });
+  }
+}
+
+function closeCompleteToast(){ document.getElementById('toastComplete').style.display='none'; }
+
+// ════════════════════════════════════════════
+// TABLE — with real calendar dates
+// ════════════════════════════════════════════
+function getDaysInMonth(year, month){ return new Date(year, month+1, 0).getDate(); }
+function getFirstDayOfWeek(year, month){ return new Date(year, month, 1).getDay(); }
+
+function buildTable(){
+  const tbody=document.getElementById('tableBody');
+  tbody.innerHTML='';
+  const days=getDaysInMonth(currentYear, currentMonth);
+  const today=new Date();
+
+  for(let d=1; d<=days; d++){
+    const thisDate=new Date(currentYear, currentMonth, d);
+    const weekday=thisDate.getDay(); // 0=Sun
+    const isFriday=(weekday===5);
+    const isToday=(today.getDate()===d && today.getMonth()===currentMonth && today.getFullYear()===currentYear);
+    const isPast=thisDate < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    // count prayers for this day
+    let cnt=0;
+    PNAMES.forEach((_,pi)=>{ if(state[k(currentYear,currentMonth,d,pi)]) cnt++; });
+    const isComplete=(cnt===5);
+
+    const tr=document.createElement('tr');
+    if(isFriday) tr.classList.add('friday');
+    if(isToday)  tr.classList.add('today-row');
+    if(isComplete) tr.classList.add('complete-row');
+
+    // Day cell — real date
+    const td0=document.createElement('td'); td0.className='day-cell';
+    const dateStr=`${d} ${MONTHS_AR[currentMonth]}`;
+    td0.innerHTML=`
+      <div class="day-num">${d}</div>
+      <div class="day-date">${MONTHS_AR[currentMonth]}</div>
+      <div class="day-weekday">${WEEKDAYS_AR[weekday]}${isFriday?' ⭐':''}${isToday?' 📍':''}</div>
+    `;
+    tr.appendChild(td0);
+
+    PNAMES.forEach((_,pi)=>{
+      const td=document.createElement('td');
+      const btn=document.createElement('div');
+      btn.className='hbtn'; btn.id=`b${currentYear}_${currentMonth}_${d}_${pi}`;
+      btn.innerHTML='<span class="edot"></span>';
+      btn.onclick=()=>toggle(currentYear,currentMonth,d,pi,btn,`${d} ${MONTHS_AR[currentMonth]} ${currentYear}`);
+      td.appendChild(btn); tr.appendChild(td);
+    });
+
+    const tdt=document.createElement('td'); tdt.className='total-cell';
+    tdt.id=`t${currentYear}_${currentMonth}_${d}`;
+    tdt.innerHTML=`<span class="badge b0">0</span>`;
+    tr.appendChild(tdt);
+    tbody.appendChild(tr);
+  }
+}
+
+function toggle(y,m,d,p,btnEl,dateStr){
+  const key=k(y,m,d,p);
+  state[key]=!state[key];
+  if(state[key]) spawnHeart(btnEl);
+  save();
+  renderRow(y,m,d,dateStr);
+  updateSum();
+  updateMot();
+}
+
+function spawnHeart(btn){
+  const r=btn.getBoundingClientRect();
+  const el=document.createElement('div'); el.className='pop-heart';
+  el.textContent=['💗','💖','💕','❤️'][Math.floor(Math.random()*4)];
+  el.style.cssText=`left:${r.left+r.width/2-11}px;top:${r.top+scrollY}px`;
+  document.body.appendChild(el); setTimeout(()=>el.remove(),950);
+}
+
+function renderRow(y,m,d,dateStr){
+  let cnt=0;
+  PNAMES.forEach((_,pi)=>{
+    const btn=document.getElementById(`b${y}_${m}_${d}_${pi}`);
+    if(!btn) return;
+    if(state[k(y,m,d,pi)]){ btn.classList.add('checked'); btn.innerHTML='❤️'; cnt++; }
+    else{ btn.classList.remove('checked'); btn.innerHTML='<span class="edot"></span>'; }
+  });
+  // full day → all become 💖
+  if(cnt===5) PNAMES.forEach((_,pi)=>{
+    const b=document.getElementById(`b${y}_${m}_${d}_${pi}`);
+    if(b&&state[k(y,m,d,pi)]) b.innerHTML='💖';
+  });
+
+  const tot=document.getElementById(`t${y}_${m}_${d}`);
+  if(tot) tot.innerHTML=`<span class="badge b${cnt}">${cnt}</span>`;
+
+  // update row class
+  const rows=document.querySelectorAll('#tableBody tr');
+  const days=getDaysInMonth(y,m);
+  const idx=d-1;
+  if(rows[idx]){
+    rows[idx].classList.toggle('complete-row', cnt===5);
+    // if just completed → celebrate & notify
+    const dk=dayKey(y,m,d);
+    if(cnt===5 && !completedDaysNotified[dk]){
+      completedDaysNotified[dk]=true;
+      saveCompleted();
+      showCompleteDayToast(`يوم ${d}`, dateStr||`${d} ${MONTHS_AR[m]} ${y}`);
+    }
+  }
+}
+
+function renderAll(){
+  const days=getDaysInMonth(currentYear,currentMonth);
+  for(let d=1;d<=days;d++){
+    const dateStr=`${d} ${MONTHS_AR[currentMonth]} ${currentYear}`;
+    renderRow(currentYear,currentMonth,d,dateStr);
+  }
+}
+
+function updateSum(){
+  let tot=0,perf=0;
+  const days=getDaysInMonth(currentYear,currentMonth);
+  for(let d=1;d<=days;d++){
+    let c=0; PNAMES.forEach((_,pi)=>{ if(state[k(currentYear,currentMonth,d,pi)]) c++; });
+    tot+=c; if(c===5) perf++;
+  }
+  document.getElementById('totPrayed').textContent=tot;
+  document.getElementById('perfDays').textContent=perf;
+  document.getElementById('totHearts').textContent=tot;
+}
+
+const MOTS=[
+  'اضغطي بعد كل صلاة لتضيء قلبك 💗',
+  `أحسنتِ يا ${CHILD}! واصلي جمع القلوب 💖`,
+  'ماشاء الله! ربنا يحبك لما تصلي 🌸',
+  `رائعة يا ${CHILD}! قلبك يضيء بالصلاة ❤️✨`,
+  'سبحان الله! كمّلتِ يوم كامل 💖 الله فرحان بيكِ',
+  `${CHILD} بطلة الصلاة! 🏆 ربنا يكرمك في الدنيا والآخرة 💕`
+];
+function updateMot(){
+  let tot=0;
+  const days=getDaysInMonth(currentYear,currentMonth);
+  for(let d=1;d<=days;d++) PNAMES.forEach((_,pi)=>{ if(state[k(currentYear,currentMonth,d,pi)]) tot++; });
+  const el=document.getElementById('motMsg');
+  el.style.opacity=0;
+  setTimeout(()=>{ el.textContent=MOTS[Math.min(Math.floor(tot/8),MOTS.length-1)]; el.style.opacity=1; },250);
+}
+
+// ════════════════════════════════════════════
+// SCROLL TO TODAY
+// ════════════════════════════════════════════
+function scrollToToday(){
+  const r=document.querySelector('.today-row');
+  if(r) setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'center'}),700);
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+makeBg();
+load();
+initMonth();
+buildTable();
+renderAll();
+fetchTimes();
+setInterval(tick,1000); tick();
+scrollToToday();
+
+
+// ════════════════════════════════════════════
+// PASSWORD LOCK
+// ════════════════════════════════════════════
+// ⚠️  غيّر الباسورد هنا:
+const SITE_PASSWORD = 'hoor2026#$';
+
+function checkPw(){
+  const input = document.getElementById('pwInput');
+  const val = input.value.trim();
+  if(!val){ document.getElementById('pwError').textContent='من فضلك أدخل كلمة السر'; return; }
+
+  if(val === SITE_PASSWORD){
+    input.classList.remove('wrong');
+    input.classList.add('correct');
+    document.getElementById('lockIcon').textContent='✅';
+    document.getElementById('pwError').textContent='';
+    setTimeout(()=>{
+      const ls = document.getElementById('lockScreen');
+      ls.style.transition='opacity .6s ease';
+      ls.style.opacity='0';
+      setTimeout(()=>ls.remove(), 650);
+    }, 500);
+    // remember for session
+    sessionStorage.setItem('unlocked','1');
+  } else {
+    input.classList.add('wrong');
+    input.classList.remove('correct');
+    document.getElementById('lockIcon').textContent='❌';
+    document.getElementById('pwError').textContent='كلمة السر غلط! حاول تاني 🔑';
+    input.value='';
+    setTimeout(()=>{ input.classList.remove('wrong'); document.getElementById('lockIcon').textContent='🔐'; },600);
+  }
+}
+
+function toggleEye(){
+  const inp=document.getElementById('pwInput');
+  const btn=document.getElementById('eyeBtn');
+  if(inp.type==='password'){ inp.type='text'; btn.textContent='🙈'; }
+  else { inp.type='password'; btn.textContent='👁️'; }
+}
+
+// skip lock if already unlocked this session
+if(sessionStorage.getItem('unlocked')==='1'){
+  document.getElementById('lockScreen').remove();
+}
+
+// mini hearts in lock card bg
+(function(){
+  const c=document.getElementById('lockBgHearts');
+  if(!c) return;
+  ['💗','💖','✨'].forEach(h=>{
+    for(let i=0;i<4;i++){
+      const el=document.createElement('div');
+      el.style.cssText=`position:absolute;font-size:${Math.random()*14+8}px;opacity:.08;`+
+        `left:${Math.random()*100}%;top:${Math.random()*100}%;`+
+        `animation:floatUp ${(Math.random()*6+5).toFixed(1)}s linear infinite;`+
+        `animation-delay:${(Math.random()*5).toFixed(1)}s`;
+      el.textContent=h; c.appendChild(el);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
